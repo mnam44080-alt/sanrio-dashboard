@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cute Sanrio Dashboard 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 기본 테마: 시나모롤 (스카이블루) */
+      --bg-gradient: linear-gradient(135deg, #e0f4ff 0%, #f4fbff 50%, #dff2ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #5bb5f0;
+      --primary-dark: #3a9ad9;
+      --primary-light: #e6f5ff;
+      --accent: #ff9ec7;
+      --text-main: #3b4b5c;
+      --text-sub: #7a8fa6;
+      --border-color: #bce3ff;
+      --shadow: 0 10px 25px rgba(91, 181, 240, 0.18);
+    }
+
+    /* 마이멜로디 테마 */
+    body.theme-melody {
+      --bg-gradient: linear-gradient(135deg, #ffe4ef 0%, #fff5f9 50%, #ffd6e7 100%);
+      --primary: #ff7eb3;
+      --primary-dark: #f05998;
+      --primary-light: #fff0f6;
+      --accent: #ffb8d5;
+      --text-main: #5c3b49;
+      --text-sub: #9e7687;
+      --border-color: #ffc2dc;
+      --shadow: 0 10px 25px rgba(255, 126, 179, 0.2);
+    }
+
+    /* 쿠로미 테마 */
+    body.theme-kuromi {
+      --bg-gradient: linear-gradient(135deg, #eee4ff 0%, #f9f5ff 50%, #e4d4ff 100%);
+      --primary: #9b72e8;
+      --primary-dark: #7d52cf;
+      --primary-light: #f4edff;
+      --accent: #ff75b5;
+      --text-main: #433659;
+      --text-sub: #82729c;
+      --border-color: #d5c2ff;
+      --shadow: 0 10px 25px rgba(155, 114, 232, 0.2);
+    }
+
+    /* 헬로키티 테마 */
+    body.theme-kitty {
+      --bg-gradient: linear-gradient(135deg, #ffe8e8 0%, #fff9f9 50%, #ffdede 100%);
+      --primary: #ff6b6b;
+      --primary-dark: #e64949;
+      --primary-light: #fff0f0;
+      --accent: #ffd43b;
+      --text-main: #523a3a;
+      --text-sub: #967878;
+      --border-color: #ffc9c9;
+      --shadow: 0 10px 25px rgba(255, 107, 107, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Gowun Dodum', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 배경 귀여운 도트 패턴 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--border-color) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 상단 헤더 & 테마 선택기 */
+    header {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-color);
+      border-radius: 28px;
+      padding: 20px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mascot-badge {
+      width: 64px;
+      height: 64px;
+      background: var(--primary-light);
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .brand-text h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-text p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .theme-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-btn {
+      border: 2px solid var(--border-color);
+      background: #fff;
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+      background: var(--primary-light);
+    }
+
+    .theme-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 대시보드 그리드 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2.5px solid var(--border-color);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, border-color 0.3s ease;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-tag {
+      font-size: 0.78rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-color);
+    }
+
+    /* 1. 실시간 시계 카드 */
+    .clock-card {
+      grid-column: span 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .date-display {
+      font-size: 1rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .time-display {
+      font-size: 2.7rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+      margin: 4px 0 10px;
+    }
+
+    .greeting-bubble {
+      background: var(--primary-light);
+      border: 1.5px dashed var(--primary);
+      padding: 8px 16px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* 2. 집중 타이머 카드 */
+    .timer-card {
+      grid-column: span 6;
+      text-align: center;
+    }
+
+    .timer-modes {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mode-btn {
+      border: 1.5px solid var(--border-color);
+      background: #fff;
+      color: var(--text-sub);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .timer-display {
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 8px 0 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border-color);
+    }
+
+    /* 3. 투두 리스트 카드 */
+    .todo-card {
+      grid-column: span 7;
+    }
+
+    .todo-input-group {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .todo-input {
+      flex: 1;
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 11px 15px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      background: #fff;
+    }
+
+    .todo-input:focus {
+      border-color: var(--primary);
+    }
+
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1.5px solid var(--border-color);
+      border-radius: 15px;
+      padding: 10px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .todo-item.done {
+      background: var(--primary-light);
+      opacity: 0.72;
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .todo-item.done .check-circle {
+      background: var(--primary);
+    }
+
+    .todo-text {
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+
+    .todo-item.done .todo-text {
+      text-decoration: line-through;
+      color: var(--text-sub);
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .delete-btn:hover {
+      color: #ff5c7c;
+      background: #fff0f3;
+    }
+
+    /* 4. 메모장 & 오늘의 기분 카드 */
+    .memo-card {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mood-row {
+      display: flex;
+      justify-content: space-between;
+      background: var(--primary-light);
+      padding: 8px 12px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border-color);
+    }
+
+    .mood-btn {
+      background: none;
+      border: 2px solid transparent;
+      font-size: 1.35rem;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 4px 7px;
+      transition: transform 0.15s ease;
+    }
+
+    .mood-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .mood-btn.selected {
+      background: #fff;
+      border-color: var(--primary);
+    }
+
+    .memo-area {
+      width: 100%;
+      flex: 1;
+      min-height: 155px;
+      border: 2px solid var(--border-color);
+      border-radius: 18px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      resize: none;
+      outline: none;
+      background: #fff;
+    }
+
+    .memo-area:focus {
+      border-color: var(--primary);
+    }
+
+    .memo-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 768px) {
+      .clock-card, .timer-card, .todo-card, .memo-card {
+        grid-column: span 12;
+      }
+      .time-display, .timer-display {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 헤더 영역 -->
+    <header>
+      <div class="brand">
+        <div class="mascot-badge" id="mascotIcon" aria-hidden="true">
+          <!-- 기본 시나모롤 스타일 귀여운 SVG 아이콘 -->
+        </div>
+        <div class="brand-text">
+          <h1>My Sanrio Study Room <span id="titleEmoji">☁️</span></h1>
+          <p id="themeSubtitle">오늘도 폭신폭신 기분 좋은 하루 보내세요!</p>
+        </div>
+      </div>
+
+      <div class="theme-selector" role="group" aria-label="캐릭터 테마 선택">
+        <button class="theme-btn active" onclick="setTheme('cinnamoroll', this)">☁️ 시나모롤</button>
+        <button class="theme-btn" onclick="setTheme('melody', this)">🎀 마이멜로디</button>
+        <button class="theme-btn" onclick="setTheme('kuromi', this)">🖤 쿠로미</button>
+        <button class="theme-btn" onclick="setTheme('kitty', this)">🍎 헬로키티</button>
+      </div>
+    </header>
+
+    <!-- 메인 대시보드 그리드 -->
+    <main class="grid">
+      <!-- 1. 실시간 시계 -->
+      <section class="card clock-card">
+        <div class="card-title" style="width: 100%;">
+          <span>✨ 현재 시간</span>
+          <span class="pill-tag">LIVE</span>
+        </div>
+        <div class="date-display" id="dateDisplay">2026년 12월 6일 일요일</div>
+        <div class="time-display" id="timeDisplay">00:00:00</div>
+        <div class="greeting-bubble" id="greetingText">반가워요! 오늘의 목표를 하나씩 이뤄볼까요? 💫</div>
+      </section>
+
+      <!-- 2. 뽀모도로 집중 타이머 -->
+      <section class="card timer-card">
+        <div class="card-title">
+          <span>⏰ 집중 타이머</span>
+          <span class="pill-tag" id="timerStatus">준비 완료</span>
+        </div>
+        <div class="timer-modes">
+          <button class="mode-btn active" id="focusModeBtn" onclick="switchTimerMode(25, 'focus')">집중 25분</button>
+          <button class="mode-btn" id="breakModeBtn" onclick="switchTimerMode(5, 'break')">휴식 5분</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">▶ 시작하기</button>
+          <button class="btn btn-secondary" onclick="resetTimer()">↺ 리셋</button>
+        </div>
+      </section>
+
+      <!-- 3. 오늘의 할 일 -->
+      <section class="card todo-card">
+        <div class="card-title">
+          <span>📝 오늘의 할 일 체크리스트</span>
+          <span class="pill-tag" id="todoCount">0 / 0 완료</span>
+        </div>
+        <div class="todo-input-group">
+          <input type="text" id="todoInput" class="todo-input" placeholder="할 일을 입력하고 엔터를 눌러주세요 ✨" onkeypress="if(event.key==='Enter') addTodo()" />
+          <button class="btn btn-primary" onclick="addTodo()">추가</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+      </section>
+
+      <!-- 4. 오늘의 기분 & 미니 메모장 -->
+      <section class="card memo-card">
+        <div class="card-title">
+          <span>💌 오늘의 한 줄 메모</span>
+          <span class="pill-tag">자동 저장</span>
+        </div>
+        <div class="mood-row" title="오늘의 기분 선택">
+          <button class="mood-btn" onclick="selectMood(this, '🥰')">🥰</button>
+          <button class="mood-btn" onclick="selectMood(this, '😊')">😊</button>
+          <button class="mood-btn" onclick="selectMood(this, '🥱')">🥱</button>
+          <button class="mood-btn" onclick="selectMood(this, '🔥')">🔥</button>
+          <button class="mood-btn" onclick="selectMood(this, '🍀')">🍀</button>
+        </div>
+        <textarea id="memoArea" class="memo-area" placeholder="기억하고 싶은 내용이나 오늘의 다짐을 자유롭게 적어보세요... 🎀"></textarea>
+        <div class="memo-footer">
+          <span id="moodStatus">오늘의 기분을 선택해 보세요!</span>
+          <span id="saveIndicator">저장됨 ✓</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Made with 💖 & Cute Sanrio Vibes • My Personal Dashboard
+    </footer>
+  </div>
+
+  <script>
+    // 캐릭터별 귀여운 SVG 일러스트 & 문구 데이터
+    const themeData = {
+      cinnamoroll: {
+        className: '',
+        emoji: '☁️',
+        subtitle: '시나모롤과 함께 몽글몽글 구름 위처럼 편안한 하루!',
+        svg: `<svg viewBox="0 0 100 100" width="48" height="48">
+          <ellipse cx="22" cy="56" rx="16" ry="9" transform="rotate(-20 22 56)" fill="#fff" stroke="#5bb5f0" stroke-width="3"/>
+          <ellipse cx="78" cy="56" rx="16" ry="9" transform="rotate(20 78 56)" fill="#fff" stroke="#5bb5f0" stroke-width="3"/>
+          <ellipse cx="50" cy="52" rx="26" ry="20" fill="#fff" stroke="#5bb5f0" stroke-width="3"/>
+          <circle cx="40" cy="51" r="3" fill="#3a9ad9"/>
+          <circle cx="60" cy="51" r="3" fill="#3a9ad9"/>
+          <ellipse cx="35" cy="57" rx="4.5" ry="2.5" fill="#ffb6d9"/>
+          <ellipse cx="65" cy="57" rx="4.5" ry="2.5" fill="#ffb6d9"/>
+          <path d="M46 56 Q50 60 54 56" fill="none" stroke="#3a9ad9" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      melody: {
+        className: 'theme-melody',
+        emoji: '🎀',
+        subtitle: '마이멜로디처럼 사랑스럽고 달콤한 에너지를 채워요!',
+        svg: `<svg viewBox="0 0 100 100" width="48" height="48">
+          <rect x="33" y="14" width="12" height="32" rx="6" fill="#ff7eb3" stroke="#f05998" stroke-width="2.5"/>
+          <rect x="55" y="14" width="12" height="32" rx="6" fill="#ff7eb3" stroke="#f05998" stroke-width="2.5"/>
+          <ellipse cx="50" cy="58" rx="25" ry="21" fill="#ff7eb3" stroke="#f05998" stroke-width="2.5"/>
+          <ellipse cx="50" cy="61" rx="18" ry="14" fill="#fff"/>
+          <circle cx="42" cy="59" r="2.8" fill="#4a303b"/>
+          <circle cx="58" cy="59" r="2.8" fill="#4a303b"/>
+          <ellipse cx="50" cy="63" rx="2.5" ry="1.8" fill="#ffd43b"/>
+          <circle cx="66" cy="43" r="6" fill="#fff" stroke="#f05998" stroke-width="2"/>
+          <circle cx="66" cy="43" r="2.2" fill="#ffd43b"/>
+        </svg>`
+      },
+      kuromi: {
+        className: 'theme-kuromi',
+        emoji: '🖤',
+        subtitle: '새침하지만 귀여운 쿠로미와 함께 오늘 할 일 완벽 클리어!',
+        svg: `<svg viewBox="0 0 100 100" width="48" height="48">
+          <polygon points="28,44 20,16 42,36" fill="#433659"/>
+          <polygon points="72,44 80,16 58,36" fill="#433659"/>
+          <circle cx="20" cy="16" r="4" fill="#ff75b5"/>
+          <circle cx="80" cy="16" r="4" fill="#ff75b5"/>
+          <ellipse cx="50" cy="58" rx="25" ry="21" fill="#433659"/>
+          <ellipse cx="50" cy="61" rx="18" ry="14" fill="#fff"/>
+          <circle cx="50" cy="43" r="4.5" fill="#ff75b5"/>
+          <circle cx="42" cy="59" r="2.8" fill="#433659"/>
+          <circle cx="58" cy="59" r="2.8" fill="#433659"/>
+          <path d="M46 64 Q50 67 54 64" fill="none" stroke="#433659" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      kitty: {
+        className: 'theme-kitty',
+        emoji: '🍎',
+        subtitle: '헬로키티와 함께 사과처럼 상큼하게 집중해 볼까요?',
+        svg: `<svg viewBox="0 0 100 100" width="48" height="48">
+          <polygon points="27,45 26,24 43,36" fill="#fff" stroke="#523a3a" stroke-width="2.8" stroke-linejoin="round"/>
+          <polygon points="73,45 74,24 57,36" fill="#fff" stroke="#523a3a" stroke-width="2.8" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="56" rx="26" ry="20" fill="#fff" stroke="#523a3a" stroke-width="2.8"/>
+          <circle cx="39" cy="55" r="2.8" fill="#523a3a"/>
+          <circle cx="61" cy="55" r="2.8" fill="#523a3a"/>
+          <ellipse cx="50" cy="60" rx="3" ry="2" fill="#ffd43b" stroke="#523a3a" stroke-width="1.5"/>
+          <circle cx="66" cy="37" r="5.5" fill="#ff6b6b" stroke="#523a3a" stroke-width="2"/>
+          <circle cx="74" cy="41" r="5" fill="#ff6b6b" stroke="#523a3a" stroke-width="2"/>
+          <circle cx="70" cy="39" r="3" fill="#ff6b6b" stroke="#523a3a" stroke-width="2"/>
+        </svg>`
+      }
+    };
+
+    function setTheme(themeKey, btnElement) {
+      const data = themeData[themeKey];
+      document.body.className = data.className;
+      document.getElementById('mascotIcon').innerHTML = data.svg;
+      document.getElementById('titleEmoji').textContent = data.emoji;
+      document.getElementById('themeSubtitle').textContent = data.subtitle;
+
+      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+      localStorage.setItem('sanrio_theme', themeKey);
+    }
+
+    // 1. 실시간 시계
+    function updateClock() {
+      const now = new Date();
+      const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      const dateStr = `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${days[now.getDay()]}`;
+      const timeStr = now.toTimeString().split(' ')[0];
+
+      document.getElementById('dateDisplay').textContent = dateStr;
+      document.getElementById('timeDisplay').textContent = timeStr;
+
+      const hour = now.getHours();
+      let greeting = '반가워요! 오늘의 목표를 하나씩 이뤄볼까요? 💫';
+      if (hour >= 5 && hour < 12) greeting = '상쾌한 아침이에요! 물 한 잔 마시고 시작해 볼까요? ☀️';
+      else if (hour >= 12 && hour < 18) greeting = '나른한 오후도 귀엽고 활기차게 화이팅! 🍓';
+      else if (hour >= 18 && hour < 23) greeting = '오늘 하루도 정말 수고 많았어요! 🌙';
+      else greeting = '늦은 밤이에요! 무리하지 말고 푹 쉬세요 💤';
+      document.getElementById('greetingText').textContent = greeting;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 2. 집중 타이머
+    let totalSeconds = 25 * 60;
+    let currentMinutes = 25;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const secs = String(totalSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${mins}:${secs}`;
+    }
+
+    function switchTimerMode(mins, mode) {
+      clearInterval(timerInterval);
+      isRunning = false;
+      currentMinutes = mins;
+      totalSeconds = mins * 60;
+      updateTimerDisplay();
+      document.getElementById('startBtn').textContent = '▶ 시작하기';
+      document.getElementById('timerStatus').textContent = mode === 'focus' ? '집중 모드' : '휴식 모드';
+      document.getElementById('focusModeBtn').classList.toggle('active', mode === 'focus');
+      document.getElementById('breakModeBtn').classList.toggle('active', mode === 'break');
+    }
+
+    function toggleTimer() {
+      const startBtn = document.getElementById('startBtn');
+      const status = document.getElementById('timerStatus');
+      if (isRunning) {
+        clearInterval(timerInterval);
+        isRunning = false;
+        startBtn.textContent = '▶ 계속하기';
+        status.textContent = '일시정지';
+      } else {
+        isRunning = true;
+        startBtn.textContent = '⏸ 일시정지';
+        status.textContent = '열심히 진행 중 ✨';
+        timerInterval = setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isRunning = false;
+            startBtn.textContent = '▶ 시작하기';
+            status.textContent = '완료! 🎉';
+            alert('타이머가 완료되었어요! 정말 잘했어요 🎀');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      totalSeconds = currentMinutes * 60;
+      updateTimerDisplay();
+      document.getElementById('startBtn').textContent = '▶ 시작하기';
+      document.getElementById('timerStatus').textContent = '준비 완료';
+    }
+
+    // 3. 투두 리스트
+    let todos = JSON.parse(localStorage.getItem('sanrio_todos')) || [
+      { text: '나만의 귀여운 홈페이지 완성하기 🎀', done: true },
+      { text: '클라우드플레어에 업로드해서 링크 제출하기 ☁️', done: false },
+      { text: '달콤한 간식 먹고 기분 전환하기 🍰', done: false }
+    ];
+
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = '';
+      todos.forEach((todo, index) => {
+        const li = document.createElement('li');
+        li.className = `todo-item ${todo.done ? 'done' : ''}`;
+        li.innerHTML = `
+          <div class="todo-left" onclick="toggleTodo(${index})">
+            <div class="check-circle">${todo.done ? '✓' : ''}</div>
+            <span class="todo-text">${escapeHtml(todo.text)}</span>
+          </div>
+          <button class="delete-btn" onclick="deleteTodo(${index})" title="삭제">✕</button>
+        `;
+        list.appendChild(li);
+      });
+      const doneCount = todos.filter(t => t.done).length;
+      document.getElementById('todoCount').textContent = `${doneCount} / ${todos.length} 완료`;
+      localStorage.setItem('sanrio_todos', JSON.stringify(todos));
+    }
+
+    function addTodo() {
+      const input = document.getElementById('todoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ text, done: false });
+      input.value = '';
+      renderTodos();
+    }
+
+    function toggleTodo(index) {
+      todos[index].done = !todos[index].done;
+      renderTodos();
+    }
+
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      renderTodos();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // 4. 메모장 & 기분 저장
+    const memoArea = document.getElementById('memoArea');
+    memoArea.value = localStorage.getItem('sanrio_memo') || '';
+    memoArea.addEventListener('input', () => {
+      localStorage.setItem('sanrio_memo', memoArea.value);
+      const indicator = document.getElementById('saveIndicator');
+      indicator.textContent = '저장 중...';
+      setTimeout(() => { indicator.textContent = '저장됨 ✓'; }, 400);
+    });
+
+    function selectMood(btn, emoji) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('moodStatus').textContent = `오늘의 기분: ${emoji}`;
+      localStorage.setItem('sanrio_mood', emoji);
+    }
+
+    // 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('sanrio_theme') || 'cinnamoroll';
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const themeMap = { cinnamoroll: 0, melody: 1, kuromi: 2, kitty: 3 };
+      setTheme(savedTheme, themeBtns[themeMap[savedTheme]]);
+
+      const savedMood = localStorage.getItem('sanrio_mood');
+      if (savedMood) {
+        document.querySelectorAll('.mood-btn').forEach(b => {
+          if (b.textContent === savedMood) b.classList.add('selected');
+        });
+        document.getElementById('moodStatus').textContent = `오늘의 기분: ${savedMood}`;
+      }
+      renderTodos();
+    });
+  </script>
+</body>
+</html>
